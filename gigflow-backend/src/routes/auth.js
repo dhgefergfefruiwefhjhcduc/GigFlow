@@ -36,7 +36,7 @@ router.post("/login", async (req, res) => {
 
     res.cookie("token", token, {
       httpOnly: true,
-      sameSite: "lax",
+      sameSite: "none",
       secure: process.env.NODE_ENV === "production",
       maxAge: 7 * 24 * 60 * 60 * 1000
     });
@@ -51,7 +51,7 @@ router.post("/login", async (req, res) => {
 
 // optional: logout
 router.post("/logout", (req, res) => {
-  res.clearCookie("token");
+  res.clearCookie("token", { sameSite: "none", secure: process.env.NODE_ENV === "production" });
   res.json({ message: "Logged out" });
 });
 

@@ -10,12 +10,25 @@ import bidsRoutes from "./routes/bids.js";
 dotenv.config();
 const app = express();
 
+const allowedOrigins = [
+  (process.env.CLIENT_URL || "http://localhost:5173").replace(/\/$/, ""),
+  "http://localhost:3000",
+  "https://gig-flow-frontend-phi.vercel.app"
+];
+
 app.use(
   cors({
-    origin: ["http://localhost:5173", "http://localhost:3000"],
+    origin: function (origin, callback) {
+      // allow requests with no origin like mobile apps or curl
+      if (!origin) return callback(null, true);
+      const normalized = origin.replace(/\/$/, "");
+      if (allowedOrigins.indexOf(normalized) !== -1) return callback(null, true);
+      return callback(new Error("CORS origin not allowed"), false);
+    },
     credentials: true
   })
 );
+
 
 app.use(express.json());
 app.use(cookieParser());

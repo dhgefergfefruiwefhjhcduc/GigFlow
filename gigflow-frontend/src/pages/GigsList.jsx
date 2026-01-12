@@ -80,26 +80,25 @@ export default function GigsList() {
         <h2 className="font-semibold text-lg mb-1">{gig.title}</h2>
         <p className="text-sm text-gray-600 line-clamp-2">{gig.description}</p>
       </div>
-      <div className="mt-3 flex justify-between items-center text-sm">
-        <span className="text-brand font-semibold">${gig.budget}</span>
-        <div className="flex items-center gap-2">
-          {myStatus === "hired" && (
-            <span className="px-2 py-1 rounded-full text-xs bg-green-100 text-green-800">
-              Hired
-            </span>
-          )}
-          {myStatus === "rejected" && (
-            <span className="px-2 py-1 rounded-full text-xs bg-red-100 text-red-800">
-              Rejected
-            </span>
-          )}
-          {!myStatus && (
-            <span className="px-2 py-1 rounded-full text-xs bg-gray-100 text-muted">
-              {gig.status === "open" ? "Open" : "Assigned"}
-            </span>
-          )}
+        <div className="mt-3 flex justify-between items-center text-sm">
+          <span className="text-brand font-semibold">${gig.budget}</span>
+          <div className="flex items-center gap-2">
+            {myStatus === "hired" && (
+              <span className="px-2 py-1 rounded-full text-xs bg-green-100 text-green-800">Hired</span>
+            )}
+            {myStatus === "rejected" && (
+              <span className="px-2 py-1 rounded-full text-xs bg-red-100 text-red-800">Rejected</span>
+            )}
+            {myStatus === "pending" && (
+              <span className="px-2 py-1 rounded-full text-xs bg-gray-100 text-muted">Pending</span>
+            )}
+            {!myStatus && (
+              <span className="px-2 py-1 rounded-full text-xs bg-gray-100 text-muted">
+                {gig.status === "open" ? "Open" : "Assigned"}
+              </span>
+            )}
+          </div>
         </div>
-      </div>
     </Link>
     );
   })}

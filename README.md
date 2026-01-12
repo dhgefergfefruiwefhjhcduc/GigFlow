@@ -3,8 +3,9 @@
 A lightweight freelance marketplace (GigFlow) — full-stack project with an Express/MongoDB backend and a React + Vite + Tailwind frontend.
 
 ## Demo
-(Include screenshots or deployment links here if available.)
-
+- [Deployed link](https://gig-flow-frontend-phi.vercel.app/)
+- [Github Repo](https://github.com/dhgefergfefruiwefhjhcduc/GigFlow)
+- [Video](https://drive.google.com/file/d/1G5Zkb_1fw_xXRzmr8gicV0ix10jaXVkH/view?usp=drive_link)
 ## Features
 - Post and browse gigs
 - Place bids and hire freelancers

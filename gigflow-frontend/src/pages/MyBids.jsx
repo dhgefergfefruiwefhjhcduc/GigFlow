@@ -56,7 +56,7 @@ export default function MyBids() {
                   {b.status === "rejected" && (
                     <span className="px-2 py-1 rounded-full text-xs bg-red-100 text-red-800">Rejected</span>
                   )}
-                  {!b.status && (
+                  {b.status === "pending" && (
                     <span className="px-2 py-1 rounded-full text-xs bg-gray-100 text-muted">Pending</span>
                   )}
                 </div>
